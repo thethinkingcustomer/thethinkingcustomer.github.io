@@ -11,88 +11,138 @@
 <script data-goatcounter="https://thethinkingcustomer.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 <style>
-/* ===== BRAND KIT: replace these values with your own ===== */
+/* ===== BRAND KIT ===== */
 :root{
-  --bg:#F4F5F4; --ink:#141414; --muted:#6B6862; --accent:#5B3E96; --soft:#CDBDEB; --bulb:#FFC93C; --card:#fff;
+  --bg:#F4F5F4; --ink:#141414; --muted:#6B6862; --accent:#5B3E96; --soft:#CDBDEB; --bulb:#FFC93C; --card:#fff; --ph:#E4E2DD;
   --head:"Instrument Serif",Georgia,serif; --sub:"Hanken Grotesk","HK Grotesk",system-ui,sans-serif; --body:"DM Sans",system-ui,sans-serif; --play:"Gloria Hallelujah",cursive;
 }
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.6}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.6;-webkit-text-size-adjust:100%}
 a{color:inherit}
 ::selection{background:var(--soft)}
 h1,h2{font-family:var(--head);font-weight:400}
-h3,nav a,.btn,.brand,.dl strong,.two strong{font-family:var(--sub);font-weight:600}
-.play{font-family:var(--play)}
-header{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:var(--bg);border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
-header .brand{font-weight:700;color:var(--ink);text-decoration:none}
-nav{display:flex;gap:18px}
-nav a{text-decoration:none;color:var(--muted);font-size:.95rem}
-nav a:hover,nav a.on{color:var(--accent)}
-.view{display:none}.view.on{display:block}
-.wrap{max-width:760px;margin:0 auto;padding:48px 20px}
 h1{font-size:clamp(2.4rem,7vw,4rem);line-height:1.05;margin-bottom:10px}
 h2{font-size:2rem;line-height:1.15;margin-bottom:14px}
+h3{font-family:var(--sub);font-weight:600}
 p{margin-bottom:14px;max-width:62ch}
 .muted{color:var(--muted)}
+.pho{display:block}.wid{display:none}
+@media(min-width:900px){.pho{display:none}.wid{display:block}}
+
+header{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:var(--bg);border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+.brand{font-family:var(--sub);font-weight:700;text-decoration:none;color:var(--ink)}
+nav{display:flex;gap:18px}
+nav a{font-family:var(--sub);font-weight:600;text-decoration:none;color:var(--muted);font-size:.95rem}
+nav a:hover,nav a.on{color:var(--accent)}
+@media(max-width:560px){header{padding:12px 14px;gap:10px}.brand{font-size:.95rem}nav{gap:12px}nav a{font-size:.88rem}}
+.view{display:none}.view.on{display:block}
+.wrap{max-width:1040px;margin:0 auto;padding:48px 20px}
+.sechead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:18px}
+.sechead h2{margin:0}
+.more{font-family:var(--sub);font-weight:600;color:var(--accent);text-decoration:none;white-space:nowrap}
+.more:hover{text-decoration:underline}
+.btn{display:inline-block;padding:12px 24px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;font-family:var(--sub);font-weight:600;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
 /* Landing */
 .hero{min-height:82vh;display:grid;place-content:center;justify-items:center;gap:18px;text-align:center}
+.hi{font-family:var(--play);font-size:clamp(3.2rem,13vw,6rem);color:var(--ink);line-height:1.1;padding:0 .2em;background:linear-gradient(transparent 62%,var(--soft) 62% 92%,transparent 92%)}
 .logo{width:min(300px,70vw);height:auto;color:var(--ink)}
 .logo .eyes{animation:blink 5s ease-in-out infinite}
 @keyframes blink{0%,84%,92%,100%{clip-path:inset(0 0 0 0)}87.5%,95.5%{clip-path:inset(100% 0 0 0)}}
-.hi{font-family:var(--play);font-size:clamp(3.2rem,13vw,6rem);color:var(--ink);line-height:1.1;padding:0 .2em;background:linear-gradient(transparent 62%,var(--soft) 62% 92%,transparent 92%)}
 .cue{color:var(--accent);height:44px;opacity:0;animation:cue 3.2s ease 1s 1 forwards}
 .cue.gone{display:none}
 @keyframes cue{0%{opacity:0;transform:translateY(-8px)}15%{opacity:1;transform:translateY(0)}35%{transform:translateY(10px)}55%{transform:translateY(0)}75%{opacity:1;transform:translateY(10px)}100%{opacity:0;transform:translateY(14px)}}
 
-/* Scroll story */
+/* Top idea: scroll story */
 .story{height:400vh;position:relative}
-.stage{position:sticky;top:60px;height:calc(100vh - 60px);display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;max-width:1000px;margin:0 auto;padding:0 20px}
-.shot{position:relative;aspect-ratio:1;border-radius:24px;overflow:hidden;background:var(--card)}
-.shot div{position:absolute;inset:0;display:grid;place-content:center;font-size:1rem;color:#fff;text-align:center;padding:20px;opacity:0;transform:scale(.94);transition:opacity .7s ease,transform .7s ease}
-.shot div.bulb{background:var(--bulb)!important;color:var(--ink)}
+.stage{position:sticky;top:60px;height:calc(100vh - 60px);display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;max-width:1040px;margin:0 auto;padding:0 20px}
+.shot{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:var(--ph)}
+.shot div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:var(--ph);color:var(--muted);font-size:.95rem;opacity:0;transform:scale(.95);transition:opacity .7s ease,transform .7s ease}
+.shot div.bulb{background:var(--bulb);color:var(--ink)}
 .shot div.on{opacity:1;transform:scale(1)}
-.txt{position:relative;min-height:220px}
-.txt article{position:absolute;inset:0;opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;pointer-events:none}
+.txt{position:relative;min-height:230px}
+.txt article{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;pointer-events:none}
 .txt article.on{opacity:1;transform:none;pointer-events:auto}
-.txt h3{font-size:1.5rem;margin-bottom:8px}
-.btn{display:inline-block;padding:12px 24px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;border:0;cursor:pointer}
-.btn.alt{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+.txt h3{font-family:var(--head);font-weight:400;font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.1;margin-bottom:10px}
 .bar{height:4px;background:var(--soft);max-width:1000px;margin:0 auto}
 .bar i{display:block;height:100%;width:0;background:var(--accent)}
+@media(max-width:720px){.stage{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:14px;align-items:start}.shot{aspect-ratio:16/10}}
 
-/* Lists, project page */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
-.card{transition:border-color .2s;background:var(--card);border-radius:16px;overflow:hidden;text-decoration:none;display:block;border:1px solid var(--soft)}
-.card:hover{border-color:var(--accent)}
-.card .img{aspect-ratio:16/10;display:grid;place-content:center;color:#fff;font-size:.9rem}
-.card .b{padding:14px}
-.card h3{font-size:1.05rem}
-.visual{aspect-ratio:16/9;border-radius:16px;display:grid;place-content:center;color:#fff;margin:18px 0}
+/* Cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px}
+@media(min-width:900px){#recent{grid-template-columns:repeat(3,1fr)}}
+.card{display:block;text-decoration:none}
+.card .img{aspect-ratio:4/3;border-radius:14px;background:var(--ph);display:grid;place-content:center;color:var(--muted);font-size:.9rem;transition:transform .25s}
+.card:hover .img{transform:translateY(-3px)}
+.card h3{font-family:var(--head);font-weight:400;font-size:1.55rem;line-height:1.15;margin:12px 0 4px}
+.card p{color:var(--muted);font-size:.95rem;margin:0 0 4px}
+.card .d{font-size:.8rem;color:var(--muted)}
+
+/* About */
+#v-about .wrap{padding-top:36px}
+.about{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"peek hello" "p1 p1" "note note" "p2 p2" "link link";column-gap:22px;align-items:center}
+.peekcol{grid-area:peek}
+.peekcol .peek{float:none;display:block;width:68px;height:auto;margin:0;color:var(--ink);transform:scaleX(-1)}
+.hello{grid-area:hello;font-family:var(--play);font-weight:400;font-size:clamp(2.6rem,11vw,3.6rem);line-height:1.05;margin:0}
+.a1{grid-area:p1;margin-top:22px}.a2{grid-area:p2}
+.note{grid-area:note;display:flex;gap:12px;align-items:center;text-decoration:none;margin:4px 0 14px}
+.ig{flex:none;width:52px;height:52px;border-radius:50%;background:var(--bulb);display:grid;place-content:center}
+.note span{font-family:var(--play);font-size:1.05rem;line-height:1.9}
+.note em{font-style:normal;background:linear-gradient(transparent 40%,var(--bulb) 40% 92%,transparent 92%);padding:0 .2em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.alink{grid-area:link;justify-self:start;margin-top:14px;font-family:var(--sub);font-weight:700;font-size:1.05rem;text-decoration:none;border-bottom:3px solid var(--soft);padding-bottom:2px}
+.alink:hover{border-color:var(--accent)}
+@media(min-width:900px){
+  .about{grid-template-columns:150px minmax(0,560px) 210px;grid-template-rows:auto auto auto 1fr;grid-template-areas:"peek hello ." "peek p1 note" "peek p2 note" "peek . .";justify-content:center;column-gap:48px;align-items:start}
+  .peekcol .peek{width:130px}
+  .hello{align-self:end;margin-bottom:6px}.a1{margin-top:0}
+  .note{flex-direction:column;align-items:flex-start;margin:6px 0 0;align-self:start}
+  .ig{width:40px;height:40px}
+  .alink{display:none}
+}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:32px}
+.slots:empty{display:none}
+.slots .slot:first-child{grid-column:1/-1}
+.slot{border-radius:16px;overflow:hidden;background:var(--soft);min-height:150px;display:grid;place-content:center;color:var(--accent);font-family:var(--play);text-align:center;padding:16px;border:2px dashed var(--accent)}
+.slot img{display:block;width:100%;height:auto}
+.slot.has{padding:0;border:0;background:none}
+
+/* Contact */
+#v-contact{background:var(--soft)}
+#v-contact .wrap{max-width:680px;padding:52px 20px 64px}
+.cwide{text-align:center;font-size:clamp(2rem,4vw,3rem)}
+@media(min-width:900px){.cwide{margin-inline:-140px}}
+.cform{display:grid;gap:16px;margin-top:22px}
+.row2{display:grid;gap:16px}
+@media(min-width:700px){.row2{grid-template-columns:1fr 1fr}}
+label{display:grid;gap:6px;font-family:var(--sub);font-weight:600;font-size:.85rem}
+input,textarea{font:inherit;font-weight:400;padding:12px;border-radius:10px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);width:100%}
+.send{justify-self:start;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:12px 30px;font-family:var(--sub);font-weight:600;font-size:1rem;cursor:pointer}
+.sent{font-family:var(--play);margin:0}
+.socials{display:flex;gap:22px;justify-content:center;margin-top:38px}
+.soc{display:grid;justify-items:center;gap:6px;text-decoration:none;font-family:var(--sub);font-weight:600;font-size:.8rem}
+.soc i{width:50px;height:50px;border-radius:50%;background:var(--bg);display:grid;place-content:center;font-style:normal;font-weight:700;font-size:1.35rem;transition:background .2s,color .2s}
+.soc:hover i{background:var(--ink);color:var(--bg)}
+@media(min-width:900px){.soc b{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.socials{gap:16px}.soc i{width:44px;height:44px}}
+
+/* Project page */
+.visual{aspect-ratio:16/9;border-radius:16px;display:grid;place-content:center;background:var(--ph);color:var(--muted);margin:18px 0}
 .chart{display:flex;align-items:flex-end;gap:10px;height:140px;background:var(--card);border-radius:16px;padding:16px;margin:18px 0}
 .chart i{flex:1;background:var(--accent);border-radius:6px 6px 0 0}
 .dl{background:var(--soft);border-radius:16px;padding:24px;margin-top:32px;text-align:center}
+.dl p{margin:0 auto 14px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .two div{background:var(--card);padding:16px;border-radius:12px;border:1px solid var(--soft)}
 .two div:first-child{background:var(--soft);border-color:var(--soft)}
-form{display:grid;gap:12px;max-width:460px}
-input,textarea{font:inherit;padding:12px;border-radius:10px;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);background:var(--card);color:var(--ink)}
+.two strong{font-family:var(--sub)}
 .spark{background:var(--bulb);color:var(--ink);border-radius:16px;padding:20px 22px;margin:22px 0}
-.spark .play{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.spark .play{font-family:var(--play);display:flex;align-items:center;gap:8px;margin-bottom:6px}
 .spark p{margin:0}
-.peek{float:right;width:84px;height:auto;margin:0 0 12px 18px;color:var(--ink);shape-margin:12px}
-@media(max-width:560px){header{padding:12px 14px;gap:10px}.brand{font-size:.95rem}nav{gap:12px}nav a{font-size:.88rem}}
-@media(max-width:720px){.peek{width:60px}}
-.slots{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
-.slots .slot:first-child{grid-column:1/-1}
-.slot{border-radius:16px;overflow:hidden;background:var(--soft);min-height:150px;display:grid;place-content:center;color:var(--accent);font-family:var(--play);text-align:center;padding:16px;border:2px dashed var(--accent)}
-.slot:first-child{min-height:220px}
-.slot img{display:block;width:100%;height:auto}
-.slot.has{padding:0;border:0;background:none}
+.peek{float:right;width:84px;height:auto;margin:0 0 12px 18px;color:var(--ink)}
+.narrow{max-width:760px;margin:0 auto}
 footer{text-align:center;padding:32px;color:var(--muted);font-size:.85rem}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-@media(max-width:720px){.stage{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:12px;align-items:start}.shot{aspect-ratio:16/10}.two{grid-template-columns:1fr}}
+@media(max-width:720px){.two{grid-template-columns:1fr}.peek{width:60px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
 </style>
 </head>
@@ -114,6 +164,9 @@ footer{text-align:center;padding:32px;color:var(--muted);font-size:.85rem}
     <div class="cue" id="cue" aria-hidden="true"><svg width="34" height="44" viewBox="0 0 34 44" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l12 12 12-12"/><path d="M5 24l12 12 12-12"/></svg></div>
   </div>
 
+  <div class="wrap" style="padding-bottom:8px">
+    <div class="sechead"><h2>Top idea</h2><a class="more" href="#projects">See all →</a></div>
+  </div>
   <div class="story" id="story">
     <div class="stage">
       <div class="shot" id="shots"></div>
@@ -123,18 +176,44 @@ footer{text-align:center;padding:32px;color:var(--muted);font-size:.85rem}
   <div class="bar"><i id="prog"></i></div>
 
   <div class="wrap">
-    <h2>Recently published</h2>
+    <div class="sechead"><h2>Recently published</h2><a class="more" href="#projects">See all →</a></div>
     <div class="grid" id="recent"></div>
-    <p style="margin-top:24px"><a class="btn alt" href="#projects">See all ideas</a></p>
   </div>
 </section>
 
 <section class="view" id="v-about"><div class="wrap">
-  <h1>About me</h1><br>
-  <p>I'm a customer who has studied marketing for half my life, and I'm not working in it yet. Everyday products keep sparking questions: why does it exist, who is it for, and would it actually work?</p>
-  <p>This site goes deeper than my Instagram. Each idea comes with the moment that started it, the reasoning, and the pros and cons.</p>
-  <p class="muted">(Edit this text with your own story.)</p>
+  <div class="about">
+    <div class="peekcol" id="aboutPeek"></div>
+    <h1 class="hello">Hello again</h1>
+    <p class="a1">I’m a marketer and a customer, so I rarely agree with myself. The customer has random “what if” ideas. And the marketer questions whether anyone would actually pay for them.</p>
+    <a class="note" href="https://instagram.com/thethinkingcustomer" target="_blank" rel="noopener">
+      <div class="ig"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></div>
+      <span><em>you can spot these ideas on Instagram</em></span>
+    </a>
+    <p class="a2">On this website, each idea gets a full breakdown: where it came from, who it’s for, and whether it holds up in a real market.</p>
+    <a class="alink" href="#contact">Have an idea? Don’t keep it to yourself. →</a>
+  </div>
   <div class="slots" id="aboutSlots"></div>
+</div></section>
+
+<section class="view" id="v-contact"><div class="wrap">
+  <h1 class="pho">Contact</h1>
+  <p class="pho">Want to talk about an idea, or work together?</p>
+  <h2 class="wid cwide">Have an idea? Don’t keep it to yourself.</h2>
+  <form class="cform" id="cform" action="https://formspree.io/f/xgayvgwp" method="POST">
+    <div class="row2">
+      <label>Name<input name="name" autocomplete="name" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+    </div>
+    <label>Message<textarea name="message" rows="5" required></textarea></label>
+    <button class="send" type="submit">Send</button>
+    <p class="sent" id="sent" role="status"></p>
+  </form>
+  <div class="socials">
+    <a class="soc" href="https://instagram.com/thethinkingcustomer" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></i><b>Instagram</b></a>
+    <a class="soc" href="https://www.threads.com/@thethinkingcustomer" target="_blank" rel="noopener" title="Threads" aria-label="Threads"><i aria-hidden="true">@</i><b>Threads</b></a>
+    <a class="soc" href="mailto:thethinkingcustomer@gmail.com" title="Email" aria-label="Email"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7.5l8 6 8-6"/></svg></i><b>Email</b></a>
+  </div>
 </div></section>
 
 <section class="view" id="v-projects"><div class="wrap">
@@ -142,29 +221,19 @@ footer{text-align:center;padding:32px;color:var(--muted);font-size:.85rem}
   <div class="grid" id="all"></div>
 </div></section>
 
-<section class="view" id="v-contact"><div class="wrap">
-  <h1>Contact</h1><br>
-  <p>Want to talk about an idea, or work together?</p>
-    <form action="https://formspree.io/f/xgayvgwp" method="POST">
-    <input name="name" placeholder="Your name" required>
-    <input name="email" type="email" placeholder="Your email" required>
-    <textarea name="message" rows="5" placeholder="Message" required></textarea>
-    <button class="btn" type="submit">Send message</button>
-  </form>
-  <p style="margin-top:20px">Email: <a href="mailto:thethinkingcustomer@gmail.com">thethinkingcustomer@gmail.com</a><br>Instagram: <a href="https://instagram.com/thethinkingcustomer" target="_blank" rel="noopener">@thethinkingcustomer</a><br>Threads: <a href="https://www.threads.com/@thethinkingcustomer" target="_blank" rel="noopener">@thethinkingcustomer</a></p>
-</div></section>
-
-<section class="view" id="v-project"><div class="wrap" id="proj"></div></section>
+<section class="view" id="v-project"><div class="wrap narrow" id="proj"></div></section>
 </main>
 <footer>© thethinkingcustomer</footer>
 
 <script>
-/* ===== ABOUT PAGE GRAPHICS: put each file in the images folder and type its path between the quotes.
-   Example: ["images/about-1.png","images/about-2.png",""]. Leave "" to show an empty "Add graphic" box. Add more entries for more graphics. ===== */
-const ABOUT=["","",""];
-/* ===== YOUR IDEAS GO HERE. Add one block per idea with a date (YYYY-MM-DD). Newest dates appear first in "Recently published". Add top:true to the idea you want featured in the scroll story. ===== */
+/* ===== ABOUT PAGE GRAPHICS: put files in the images folder and type each path between the quotes.
+   Example: const ABOUT=["images/raccoon-character.png","images/about-2.png"]; Nothing shows until you add one. ===== */
+const ABOUT=[];
+
+/* ===== YOUR IDEAS: add one block per idea with a date (YYYY-MM-DD). Newest dates appear first in "Recently published".
+   Add top:true to the idea featured in the scroll story. ===== */
 const PROJECTS=[
- {id:"idea-one",top:true,date:"2026-12-08",title:"Idea one: working title",tag:"Insurance",color:"#5B3E96",pdf:"pdfs/idea-one.pdf",
+ {id:"idea-one",top:true,date:"2026-12-08",title:"Idea one: working title",pdf:"pdfs/idea-one.pdf",
   summary:"One-sentence summary of the idea and the moment that started it.",
   steps:[
    ["Where it started","A real moment from your life that sparked the question."],
@@ -173,26 +242,28 @@ const PROJECTS=[
    ["Pros and cons","The honest trade-offs, from your marketing training."]],
   body:[["The spark","Write the moment and the question it raised."],["The idea","Describe the product."],["Would it work?","Pros, cons, market data."]],
   chart:[40,65,30,80,55]},
- {id:"idea-two",date:"2026-12-07",title:"Idea two: working title",tag:"Music",color:"#6B6862",pdf:"pdfs/idea-two.pdf",summary:"Placeholder summary.",steps:[],body:[["The spark","..."]],chart:[20,50,35]},
- {id:"idea-three",date:"2026-12-06",title:"Idea three: working title",tag:"Groceries",color:"#5B3E96",pdf:"pdfs/idea-three.pdf",summary:"Placeholder summary.",steps:[],body:[["The spark","..."]],chart:[60,30,45]}
+ {id:"idea-two",date:"2026-12-07",title:"Idea two: working title",pdf:"pdfs/idea-two.pdf",summary:"Placeholder summary.",steps:[],body:[["The spark","..."]],chart:[20,50,35]},
+ {id:"idea-three",date:"2026-12-06",title:"Idea three: working title",pdf:"pdfs/idea-three.pdf",summary:"Placeholder summary.",steps:[],body:[["The spark","..."]],chart:[60,30,45]}
 ];
+
 const BULB='<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>';
 const PEEK=`<svg class="peek" viewBox="10 45 1110 3560" role="img" aria-label="A raccoon peeking around the page edge"><path d="M926 58Q921 58 914 61Q908 64 904 68Q901 72 900 75Q899 78 900 270Q900 462 900 490Q899 519 898 521Q897 523 895 524Q893 525 842 525Q790 525 768 527Q746 529 709 534Q672 540 640 548Q609 556 570 569Q532 582 510 592Q488 601 466 612Q445 622 418 637Q392 652 368 668Q343 685 340 684Q338 684 327 670Q316 657 299 640Q282 622 256 600Q229 577 213 566Q197 555 187 550Q177 545 155 538Q133 530 128 529Q122 528 107 528Q92 529 79 533Q66 537 60 541Q53 545 45 553Q37 561 34 567Q30 573 25 589Q20 605 20 628Q21 651 25 668Q29 685 39 711Q49 737 68 772Q88 807 120 848Q151 890 138 912Q125 933 113 956Q101 980 93 998Q85 1017 72 1052Q60 1086 54 1108Q48 1131 43 1156Q38 1181 34 1224Q29 1267 29 1310Q29 1352 30 1372Q32 1391 36 1417Q40 1443 46 1473Q53 1503 64 1537Q74 1571 86 1601Q98 1631 122 1674Q145 1718 157 1736Q169 1754 186 1776Q204 1799 237 1833Q270 1867 296 1890Q323 1912 348 1930Q374 1949 398 1964Q421 1978 448 1992Q474 2006 514 2022Q553 2039 584 2048Q614 2057 644 2064Q674 2071 722 2076Q769 2082 802 2082Q834 2083 864 2082Q894 2080 896 2082Q899 2085 898 2116Q898 2147 896 2149Q894 2151 882 2154Q871 2156 846 2168Q821 2180 810 2188Q799 2196 784 2210Q768 2225 758 2237Q749 2249 740 2263Q732 2277 722 2298Q713 2318 706 2339Q700 2360 696 2386Q692 2413 692 2438Q692 2464 698 2491Q703 2518 708 2534Q713 2549 722 2568Q732 2588 740 2599Q748 2610 758 2620Q769 2631 784 2641Q798 2651 805 2654Q812 2658 830 2664Q848 2670 872 2672Q895 2675 897 2678Q899 2680 900 3129Q900 3578 902 3582Q904 3586 908 3590Q911 3593 916 3595Q922 3597 926 3597Q930 3597 935 3595Q940 3593 944 3589Q948 3585 950 3579Q953 3573 953 3123Q953 2673 956 2669Q958 2665 970 2662Q982 2658 994 2652Q1006 2646 1014 2640Q1021 2635 1030 2626Q1039 2616 1042 2610Q1046 2605 1050 2591Q1053 2577 1052 2566Q1052 2554 1046 2542Q1041 2529 1043 2526Q1045 2524 1062 2513Q1078 2502 1084 2495Q1090 2488 1098 2474Q1105 2460 1108 2444Q1110 2428 1108 2414Q1107 2401 1102 2390Q1098 2379 1094 2373Q1090 2367 1084 2361Q1078 2355 1064 2345Q1049 2335 1047 2332Q1045 2330 1054 2318Q1062 2307 1068 2294Q1075 2280 1076 2266Q1078 2253 1076 2242Q1074 2230 1070 2220Q1066 2210 1058 2199Q1050 2188 1036 2177Q1022 2166 1006 2160Q991 2153 974 2150Q957 2147 955 2144Q953 2141 953 1112Q953 82 952 77Q951 72 949 69Q947 66 938 62Q930 57 926 58ZM972 2205Q982 2208 990 2214Q999 2219 1002 2224Q1005 2229 1010 2232Q1014 2234 1017 2243Q1020 2252 1019 2262Q1018 2273 1014 2280Q1009 2287 1002 2290Q994 2293 990 2298Q986 2302 982 2304Q979 2306 972 2308Q965 2310 946 2310Q927 2311 914 2314Q902 2318 897 2324Q892 2329 890 2334Q888 2340 891 2350Q894 2361 904 2366Q915 2372 926 2372Q936 2373 939 2372Q942 2370 950 2370Q959 2369 979 2370Q999 2372 1002 2375Q1005 2378 1010 2379Q1014 2380 1024 2386Q1034 2392 1040 2398Q1045 2404 1050 2412Q1054 2420 1054 2429Q1054 2438 1052 2444Q1049 2450 1042 2459Q1035 2468 1026 2472Q1017 2477 1012 2478Q1006 2480 987 2480Q968 2481 956 2478Q943 2475 940 2476Q936 2477 928 2476Q919 2475 909 2480Q899 2486 894 2492Q889 2498 888 2504Q888 2509 890 2515Q891 2521 896 2527Q901 2533 916 2538Q930 2543 944 2543Q957 2543 968 2544Q978 2546 982 2548Q987 2549 990 2552Q993 2555 994 2558Q994 2561 996 2562Q997 2564 996 2572Q995 2579 993 2582Q991 2586 986 2590Q981 2595 971 2600Q961 2606 940 2612Q918 2617 908 2616Q899 2616 893 2617Q887 2618 884 2616Q881 2615 875 2614Q869 2614 864 2612Q858 2609 856 2610Q853 2611 850 2609Q846 2607 840 2606Q833 2606 824 2601Q814 2596 803 2586Q792 2576 786 2568Q781 2560 778 2551Q774 2542 772 2540Q769 2537 769 2535Q769 2533 765 2527Q761 2521 758 2514Q756 2506 756 2499Q757 2492 754 2483Q752 2474 750 2472Q748 2469 746 2457Q745 2445 746 2422Q748 2398 750 2393Q752 2388 754 2376Q756 2364 768 2340Q781 2317 783 2307Q785 2297 792 2290Q798 2284 800 2280Q801 2276 810 2264Q820 2251 828 2244Q836 2236 856 2226Q876 2215 886 2211Q897 2207 920 2204Q942 2201 952 2202Q961 2202 972 2205ZM392 1284Q398 1286 404 1290Q409 1293 415 1304Q421 1316 420 1319Q420 1322 424 1328Q427 1334 425 1339Q423 1344 424 1348Q424 1351 420 1359Q417 1367 410 1372Q403 1377 396 1378Q390 1379 388 1381Q385 1383 381 1382Q377 1382 376 1380Q374 1377 374 1379Q374 1381 372 1383Q369 1385 361 1384Q353 1383 342 1378Q331 1373 325 1364Q319 1354 320 1349Q320 1344 319 1341Q318 1338 320 1328Q323 1318 326 1314Q330 1311 330 1306Q330 1301 334 1296Q339 1292 350 1288Q362 1284 374 1284Q386 1283 392 1284ZM100 586Q106 585 114 586Q121 586 130 588Q140 591 149 596Q158 600 164 605Q169 610 171 610Q173 611 176 614Q178 618 186 624Q194 629 200 631Q205 633 225 651Q245 669 246 672Q246 674 250 676Q254 678 262 686Q271 694 280 706Q290 719 289 723Q288 727 283 731Q278 735 274 741Q269 747 262 751Q254 755 253 758Q252 761 235 776Q218 790 216 794Q215 798 210 804Q206 810 204 812Q201 813 200 816Q198 820 192 822Q186 824 182 824Q177 823 168 813Q158 803 156 798Q154 794 149 790Q144 785 143 781Q142 777 139 774Q136 771 135 768Q134 765 130 760Q125 756 123 750Q121 743 118 740Q116 738 114 733Q112 728 112 725Q113 722 110 719Q107 716 105 710Q103 705 96 696Q89 686 84 664Q78 642 78 630Q77 617 78 614Q80 611 80 604Q81 598 88 593Q94 588 100 586ZM867 580Q888 581 891 583Q894 585 896 590Q897 594 897 798Q897 1003 896 1006Q895 1010 896 1012Q897 1014 896 1024Q895 1033 896 1038Q897 1044 896 1066Q895 1089 894 1092Q893 1095 894 1130Q894 1166 896 1173Q897 1180 897 1192Q897 1204 896 1207Q895 1210 896 1214Q897 1217 896 1390Q896 1564 895 1566Q894 1567 879 1563Q864 1559 856 1560Q849 1561 842 1564Q835 1567 820 1580Q806 1593 803 1592Q800 1592 797 1586Q794 1580 790 1576Q785 1572 779 1570Q773 1568 763 1568Q753 1569 744 1577Q736 1585 734 1594Q732 1602 736 1614Q739 1625 745 1634Q751 1642 755 1646Q759 1649 770 1653Q780 1657 797 1657Q814 1657 824 1654Q834 1650 842 1644Q851 1639 855 1635Q859 1631 862 1630Q865 1629 870 1630Q874 1630 878 1629Q882 1628 886 1632Q891 1635 892 1640Q894 1645 894 1655Q893 1665 895 1669Q897 1673 896 1678Q895 1684 896 1718Q896 1753 897 1756Q898 1758 897 1766Q896 1774 896 1890Q896 2006 894 2012Q892 2019 888 2022Q883 2025 854 2025Q824 2025 820 2026Q817 2027 815 2026Q813 2025 800 2026Q788 2026 783 2025Q778 2024 772 2025Q767 2026 762 2025Q758 2024 752 2020Q746 2017 734 2018Q721 2018 703 2016Q685 2013 682 2011Q678 2009 672 2010Q665 2010 654 2008Q643 2005 634 2000Q625 1996 621 1996Q617 1996 602 1991Q586 1986 579 1986Q572 1985 549 1976Q526 1966 506 1955Q486 1944 480 1942Q475 1941 472 1938Q469 1934 466 1934Q463 1933 460 1930Q457 1926 444 1920Q431 1913 426 1912Q422 1912 414 1908Q406 1903 396 1896Q387 1888 382 1882Q378 1877 375 1876Q372 1875 370 1871Q367 1867 356 1858Q346 1849 342 1847Q339 1845 334 1844Q330 1844 326 1842Q323 1839 316 1830Q308 1822 310 1815Q311 1808 314 1804Q318 1801 320 1797Q322 1793 334 1778Q345 1764 352 1758Q358 1753 366 1742Q374 1730 384 1720Q394 1710 396 1706Q399 1701 404 1697Q410 1693 412 1690Q414 1687 414 1684Q415 1680 420 1673Q425 1666 434 1658Q442 1650 446 1642Q450 1635 454 1632Q458 1630 458 1628Q458 1626 467 1616Q476 1606 485 1588Q494 1570 510 1550Q525 1530 532 1514Q539 1499 547 1488Q555 1478 566 1454Q578 1429 582 1424Q585 1419 585 1416Q585 1414 589 1405Q593 1396 600 1386Q606 1375 606 1372Q605 1370 615 1340Q625 1310 624 1305Q624 1300 626 1286Q629 1272 628 1258Q628 1243 626 1238Q625 1234 624 1223Q623 1212 614 1194Q606 1175 596 1168Q585 1160 579 1151Q573 1142 564 1138Q555 1134 552 1132Q550 1129 543 1126Q536 1122 525 1119Q514 1116 497 1115Q480 1114 470 1112Q461 1109 440 1108Q418 1108 406 1110Q394 1112 386 1112Q377 1111 367 1112Q357 1114 352 1116Q347 1118 340 1118Q334 1118 324 1122Q314 1127 305 1128Q296 1129 294 1131Q291 1133 280 1136Q270 1139 266 1142Q262 1145 254 1146Q246 1147 242 1150Q239 1153 234 1154Q230 1154 221 1162Q212 1170 205 1174Q198 1177 194 1178Q191 1178 186 1182Q181 1186 178 1186Q175 1187 172 1190Q170 1193 162 1198Q153 1202 148 1206Q142 1211 136 1218Q129 1226 116 1234Q102 1242 100 1241Q97 1240 95 1235Q93 1230 93 1220Q93 1210 94 1206Q95 1201 96 1200Q98 1198 100 1176Q102 1154 104 1150Q107 1147 108 1144Q108 1142 107 1140Q106 1138 110 1127Q114 1116 114 1113Q113 1110 116 1106Q118 1102 118 1100Q117 1097 120 1094Q122 1090 122 1086Q122 1082 127 1074Q132 1067 131 1062Q130 1058 136 1048Q142 1038 148 1018Q154 998 166 974Q177 951 180 947Q184 943 187 942Q190 942 192 940Q193 939 192 936Q192 934 195 930Q198 927 200 920Q203 914 206 912Q210 910 224 887Q237 864 243 856Q249 848 259 838Q269 829 274 822Q280 814 305 792Q330 769 334 768Q337 767 342 762Q346 757 349 756Q352 755 359 747Q366 739 384 726Q402 712 428 696Q453 681 482 666Q510 652 527 646Q544 640 558 633Q573 626 600 618Q628 609 639 607Q650 605 674 598Q699 591 717 588Q735 586 750 586Q765 585 774 583Q784 581 815 580Q846 579 867 580Z" fill-rule="evenodd" fill="currentColor"/></svg>`;
 const $=s=>document.querySelector(s);
 const fmt=d=>d?new Date(d).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}):"";
-const card=p=>`<a class="card" href="#p/${p.id}"><div class="img" style="background:${p.color}">${p.tag}</div><div class="b"><h3>${p.title}</h3><p class="muted" style="margin:2px 0 0;font-size:.8rem">${fmt(p.date)}</p><p class="muted" style="margin:6px 0 0;font-size:.9rem">${p.summary}</p></div></a>`;
+const card=p=>`<a class="card" href="#p/${p.id}"><div class="img">Idea image</div><h3>${p.title}</h3><p>${p.summary}</p><div class="d">${fmt(p.date)}</div></a>`;
 const byNew=[...PROJECTS].sort((a,b)=>(b.date||"").localeCompare(a.date||""));
 const feat=PROJECTS.find(p=>p.top)||PROJECTS[0];
 $("#recent").innerHTML=byNew.filter(p=>p!==feat).slice(0,3).map(card).join("");
 $("#all").innerHTML=byNew.map(card).join("");
-
+$("#aboutPeek").innerHTML=PEEK;
 $("#aboutSlots").innerHTML=ABOUT.map(f=>f?`<div class="slot has"><img src="${f}" alt="" onerror="this.parentNode.className='slot';this.parentNode.textContent='Graphic not found: check the file name'"></div>`:'<div class="slot">Add graphic</div>').join("");
+
 /* Top idea scroll story */
-$("#shots").innerHTML=feat.steps.map((s,i)=>`<div class="${s[2]||''}" style="background:${feat.color}">${s[2]?BULB+' ':''}[Image for: ${s[0]}]</div>`).join("");
-$("#txts").innerHTML=feat.steps.map(s=>`<article><h3>${s[0]}</h3><p>${s[1]}</p><a class="btn" href="#p/${feat.id}">See all</a></article>`).join("");
+$("#shots").innerHTML=feat.steps.map(s=>`<div class="${s[2]||''}">${s[2]?BULB:''}<span>Idea image</span></div>`).join("");
+$("#txts").innerHTML=feat.steps.map(s=>`<article><h3>${s[0]}</h3><p>${s[1]}</p><a class="more" href="#p/${feat.id}">Read the full breakdown →</a></article>`).join("");
 const shots=[...document.querySelectorAll("#shots div")],txts=[...document.querySelectorAll("#txts article")];
 function onScroll(){
-  const st=$("#story"),r=st.getBoundingClientRect(),total=r.height-innerHeight;
+  const r=$("#story").getBoundingClientRect(),total=r.height-innerHeight;
   const p=Math.min(1,Math.max(0,-r.top/total));
   $("#prog").style.width=(p*100)+"%";
   const n=shots.length,i=Math.min(n-1,Math.floor(p*n));
@@ -207,26 +278,41 @@ function showProject(id){
   const max=Math.max(...p.chart);
   $("#proj").innerHTML=`<p><a href="#projects" style="color:var(--accent)">Back to projects</a></p>
   <h1>${p.title}</h1><p class="muted">${p.summary}</p>
-  <div class="visual" style="background:${p.color}">[Main image]</div>
+  <div class="visual">[Main image]</div>
   <div class="spark"><div class="play">${BULB.replace('width="40" height="40"','width="26" height="26"')} The lightbulb moment</div><p>${p.body[0][1]}</p></div>
   ${PEEK}${p.body.slice(1).map(b=>`<h2>${b[0]}</h2><p>${b[1]}</p>`).join("")}
   <h2 style="clear:both">The numbers</h2>
   <div class="chart" role="img" aria-label="Placeholder bar chart">${p.chart.map(v=>`<i style="height:${v/max*100}%"></i>`).join("")}</div>
   <div class="two"><div><strong>Pros</strong><br>Add your pros.</div><div><strong>Cons</strong><br>Add your cons.</div></div>
-  <div class="dl"><h2>Get the full idea</h2><p style="margin:0 auto 14px">The complete write-up as a PDF.</p><a class="btn" href="${p.pdf}" download>Download PDF</a></div>`;
+  <div class="dl"><h2>Get the full idea</h2><p>The complete write-up as a PDF.</p><a class="btn" href="${p.pdf}" download>Download PDF</a></div>`;
 }
 
-/* Simple router (works on free static hosting) */
+/* Router: on a laptop, Home, About and Contact are one long page; on a phone each is its own page */
+const wideQ=matchMedia("(min-width:900px)");
 function route(){
   const h=location.hash.slice(1)||"home";
   let v=h.split("/")[0];
   if(v==="p"){showProject(h.split("/")[1]);v="project"}
   if(!document.getElementById("v-"+v))v="home";
-  document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on",e.id==="v-"+v));
+  const long=wideQ.matches&&["home","about","contact"].includes(v);
+  document.querySelectorAll(".view").forEach(e=>{const id=e.id.slice(2);e.classList.toggle("on",long?["home","about","contact"].includes(id):id===v)});
   document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===(v==="project"?"projects":v)));
-  scrollTo(0,0);onScroll();
+  if(long&&(v==="about"||v==="contact"))setTimeout(()=>document.getElementById("v-"+v).scrollIntoView({behavior:"smooth"}),30);
+  else scrollTo(0,0);
+  onScroll();
 }
-addEventListener("hashchange",route);route();
+addEventListener("hashchange",route);
+wideQ.addEventListener("change",route);
+route();
+
+/* Contact form: send without leaving the page */
+$("#cform").addEventListener("submit",async e=>{
+  e.preventDefault();const f=e.target,s=$("#sent");
+  try{
+    const r=await fetch(f.action,{method:"POST",body:new FormData(f),headers:{Accept:"application/json"}});
+    if(r.ok){f.reset();s.textContent="Thank you! Your message is on its way.";}else{f.submit()}
+  }catch(_){f.submit()}
+});
 </script>
 </body>
 </html>
