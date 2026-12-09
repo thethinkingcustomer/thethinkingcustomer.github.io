@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thethinkingcustomer</title>
+<meta name="description" content="Product ideas from a customer who studied marketing: what could exist, and would it work?">
+{{FAV}}
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@500;600;700&family=DM+Sans:wght@400;500;700&family=Gloria+Hallelujah&display=swap" rel="stylesheet">
+<script data-goatcounter="https://thethinkingcustomer.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<style>
+/* ===== BRAND KIT ===== */
+:root{
+  --bg:#F4F5F4; --ink:#141414; --muted:#6B6862; --accent:#5B3E96; --soft:#CDBDEB; --bulb:#FFC93C; --card:#fff; --ph:#E4E2DD;
+  --head:"Instrument Serif",Georgia,serif; --sub:"Hanken Grotesk","HK Grotesk",system-ui,sans-serif; --body:"DM Sans",system-ui,sans-serif; --play:"Gloria Hallelujah",cursive;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.6;-webkit-text-size-adjust:100%}
+a{color:inherit}
+::selection{background:var(--soft)}
+h1,h2{font-family:var(--head);font-weight:400}
+h1{font-size:clamp(2.4rem,7vw,4rem);line-height:1.05;margin-bottom:10px}
+h2{font-size:2rem;line-height:1.15;margin-bottom:14px}
+h3{font-family:var(--sub);font-weight:600}
+p{margin-bottom:14px;max-width:62ch}
+.muted{color:var(--muted)}
+.pho{display:block}.wid{display:none}
+@media(min-width:900px){.pho{display:none}.wid{display:block}}
+
+header{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:var(--bg);border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+.brand{font-family:var(--sub);font-weight:700;text-decoration:none;color:var(--ink)}
+nav{display:flex;gap:18px}
+nav a{font-family:var(--sub);font-weight:600;text-decoration:none;color:var(--muted);font-size:.95rem}
+nav a:hover,nav a.on{color:var(--accent)}
+@media(max-width:560px){header{padding:12px 14px;gap:10px}.brand{font-size:.95rem}nav{gap:12px}nav a{font-size:.88rem}}
+.view{display:none}.view.on{display:block}
+.wrap{max-width:1040px;margin:0 auto;padding:48px 20px}
+.sechead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:18px}
+.sechead h2{margin:0}
+.more{font-family:var(--sub);font-weight:600;color:var(--accent);text-decoration:none;white-space:nowrap}
+.more:hover{text-decoration:underline}
+.btn{display:inline-block;padding:12px 24px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;font-family:var(--sub);font-weight:600;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* Landing */
+.hero{min-height:82vh;display:grid;place-content:center;justify-items:center;gap:18px;text-align:center}
+.hi{font-family:var(--play);font-size:clamp(3.2rem,13vw,6rem);color:var(--ink);line-height:1.1;padding:0 .2em;background:linear-gradient(transparent 62%,var(--soft) 62% 92%,transparent 92%)}
+.logo{width:min(300px,70vw);height:auto;color:var(--ink)}
+.logo .eyes{animation:blink 5s ease-in-out infinite}
+@keyframes blink{0%,84%,92%,100%{clip-path:inset(0 0 0 0)}87.5%,95.5%{clip-path:inset(100% 0 0 0)}}
+.cue{color:var(--accent);height:44px;opacity:0;animation:cue 3.2s ease 1s 1 forwards}
+.cue.gone{display:none}
+@keyframes cue{0%{opacity:0;transform:translateY(-8px)}15%{opacity:1;transform:translateY(0)}35%{transform:translateY(10px)}55%{transform:translateY(0)}75%{opacity:1;transform:translateY(10px)}100%{opacity:0;transform:translateY(14px)}}
+
+/* Top idea: scroll story */
+.story{height:400vh;position:relative}
+.stage{position:sticky;top:60px;height:calc(100vh - 60px);display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;max-width:1040px;margin:0 auto;padding:0 20px}
+.shot{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:var(--ph)}
+.shot div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:var(--ph);color:var(--muted);font-size:.95rem;opacity:0;transform:scale(.95);transition:opacity .7s ease,transform .7s ease}
+.shot div.bulb{background:var(--bulb);color:var(--ink)}
+.shot div.on{opacity:1;transform:scale(1)}
+.txt{position:relative;min-height:230px}
+.txt article{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;pointer-events:none}
+.txt article.on{opacity:1;transform:none;pointer-events:auto}
+.txt h3{font-family:var(--head);font-weight:400;font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.1;margin-bottom:10px}
+.bar{height:4px;background:var(--soft);max-width:1000px;margin:0 auto}
+.bar i{display:block;height:100%;width:0;background:var(--accent)}
+@media(max-width:720px){.stage{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:14px;align-items:start}.shot{aspect-ratio:16/10}}
+
+/* Cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px}
+@media(min-width:900px){#recent{grid-template-columns:repeat(3,1fr)}}
+.card{display:block;text-decoration:none}
+.card .img{aspect-ratio:4/3;border-radius:14px;background:var(--ph);display:grid;place-content:center;color:var(--muted);font-size:.9rem;transition:transform .25s}
+.card:hover .img{transform:translateY(-3px)}
+.card h3{font-family:var(--head);font-weight:400;font-size:1.55rem;line-height:1.15;margin:12px 0 4px}
+.card p{color:var(--muted);font-size:.95rem;margin:0 0 4px}
+.card .d{font-size:.8rem;color:var(--muted)}
+
+/* About */
+#v-about .wrap{padding-top:36px}
+.about{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"peek hello" "p1 p1" "note note" "p2 p2" "link link";column-gap:22px;align-items:center}
+.peekcol{grid-area:peek}
+.peekcol .peek{float:none;display:block;width:68px;height:auto;margin:0;color:var(--ink)}
+.hello{grid-area:hello;font-family:var(--play);font-weight:400;font-size:clamp(2.6rem,11vw,3.6rem);line-height:1.05;margin:0}
+.a1{grid-area:p1;margin-top:22px}.a2{grid-area:p2}
+.note{grid-area:note;display:flex;gap:12px;align-items:center;text-decoration:none;margin:4px 0 14px}
+.ig{flex:none;width:52px;height:52px;border-radius:50%;background:var(--bulb);display:grid;place-content:center}
+.note span{font-family:var(--play);font-size:1.05rem;line-height:1.9}
+.note em{font-style:normal;background:linear-gradient(transparent 40%,var(--bulb) 40% 92%,transparent 92%);padding:0 .2em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.alink{grid-area:link;justify-self:start;margin-top:14px;font-family:var(--sub);font-weight:700;font-size:1.05rem;text-decoration:none;border-bottom:3px solid var(--soft);padding-bottom:2px}
+.alink:hover{border-color:var(--accent)}
+@media(min-width:900px){
+  .about{grid-template-columns:150px minmax(0,560px) 210px;grid-template-areas:"peek hello ." "peek p1 note" "peek p2 .";justify-content:center;column-gap:48px;align-items:start}
+  .peekcol .peek{width:130px}
+  .hello{align-self:end;margin-bottom:6px}.a1{margin-top:0}
+  .note{flex-direction:column;align-items:flex-start;margin:6px 0 0}
+  .ig{width:40px;height:40px}
+  .alink{display:none}
+}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:32px}
+.slots:empty{display:none}
+.slots .slot:first-child{grid-column:1/-1}
+.slot{border-radius:16px;overflow:hidden;background:var(--soft);min-height:150px;display:grid;place-content:center;color:var(--accent);font-family:var(--play);text-align:center;padding:16px;border:2px dashed var(--accent)}
+.slot img{display:block;width:100%;height:auto}
+.slot.has{padding:0;border:0;background:none}
+
+/* Contact */
+#v-contact{background:var(--soft)}
+#v-contact .wrap{max-width:680px;padding:52px 20px 64px}
+.cwide{text-align:center;font-size:clamp(2rem,4vw,3rem)}
+.cform{display:grid;gap:16px;margin-top:22px}
+.row2{display:grid;gap:16px}
+@media(min-width:700px){.row2{grid-template-columns:1fr 1fr}}
+label{display:grid;gap:6px;font-family:var(--sub);font-weight:600;font-size:.85rem}
+input,textarea{font:inherit;font-weight:400;padding:12px;border-radius:10px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);width:100%}
+.send{justify-self:start;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:12px 30px;font-family:var(--sub);font-weight:600;font-size:1rem;cursor:pointer}
+.sent{font-family:var(--play);margin:0}
+.socials{display:flex;gap:22px;justify-content:center;margin-top:38px}
+.soc{display:grid;justify-items:center;gap:6px;text-decoration:none;font-family:var(--sub);font-weight:600;font-size:.8rem}
+.soc i{width:50px;height:50px;border-radius:50%;background:var(--bg);display:grid;place-content:center;font-style:normal;font-weight:700;font-size:1.35rem;transition:background .2s,color .2s}
+.soc:hover i{background:var(--ink);color:var(--bg)}
+@media(min-width:900px){.soc b{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.socials{gap:16px}.soc i{width:44px;height:44px}}
+
+/* Project page */
+.visual{aspect-ratio:16/9;border-radius:16px;display:grid;place-content:center;background:var(--ph);color:var(--muted);margin:18px 0}
+.chart{display:flex;align-items:flex-end;gap:10px;height:140px;background:var(--card);border-radius:16px;padding:16px;margin:18px 0}
+.chart i{flex:1;background:var(--accent);border-radius:6px 6px 0 0}
+.dl{background:var(--soft);border-radius:16px;padding:24px;margin-top:32px;text-align:center}
+.dl p{margin:0 auto 14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two div{background:var(--card);padding:16px;border-radius:12px;border:1px solid var(--soft)}
+.two div:first-child{background:var(--soft);border-color:var(--soft)}
+.two strong{font-family:var(--sub)}
+.spark{background:var(--bulb);color:var(--ink);border-radius:16px;padding:20px 22px;margin:22px 0}
+.spark .play{font-family:var(--play);display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.spark p{margin:0}
+.peek{float:right;width:84px;height:auto;margin:0 0 12px 18px;color:var(--ink)}
+.narrow{max-width:760px;margin:0 auto}
+footer{text-align:center;padding:32px;color:var(--muted);font-size:.85rem}
+@media(max-width:720px){.two{grid-template-columns:1fr}.peek{width:60px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#home">thethinkingcustomer</a>
+  <nav>
+    <a href="#about" data-v="about">About</a>
+    <a href="#projects" data-v="projects">Projects</a>
+    <a href="#contact" data-v="contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<section class="view" id="v-home">
+  <div class="wrap hero">
+    <div class="hi">Hi!</div>
+    {{LOGO}}
+    <div class="cue" id="cue" aria-hidden="true"><svg width="34" height="44" viewBox="0 0 34 44" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l12 12 12-12"/><path d="M5 24l12 12 12-12"/></svg></div>
+  </div>
+
+  <div class="wrap" style="padding-bottom:8px">
+    <div class="sechead"><h2>Top idea</h2><a class="more" href="#projects">See all →</a></div>
+  </div>
+  <div class="story" id="story">
+    <div class="stage">
+      <div class="shot" id="shots"></div>
+      <div class="txt" id="txts"></div>
+    </div>
+  </div>
+  <div class="bar"><i id="prog"></i></div>
+
+  <div class="wrap">
+    <div class="sechead"><h2>Recently published</h2><a class="more" href="#projects">See all →</a></div>
+    <div class="grid" id="recent"></div>
+  </div>
+</section>
+
+<section class="view" id="v-about"><div class="wrap">
+  <div class="about">
+    <div class="peekcol" id="aboutPeek"></div>
+    <h1 class="hello">Hello again</h1>
+    <p class="a1">I’m a marketer and a customer, so I rarely agree with myself. The customer has random “what if” ideas. And the marketer questions whether anyone would actually pay for them.</p>
+    <a class="note" href="https://instagram.com/thethinkingcustomer" target="_blank" rel="noopener">
+      <div class="ig"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></div>
+      <span><em>you can spot these ideas on Instagram</em></span>
+    </a>
+    <p class="a2">On this website, each idea gets a full breakdown: where it came from, who it’s for, and whether it holds up in a real market.</p>
+    <a class="alink" href="#contact">Have an idea? Don’t keep it to yourself. →</a>
+  </div>
+  <div class="slots" id="aboutSlots"></div>
+</div></section>
+
+<section class="view" id="v-contact"><div class="wrap">
+  <h1 class="pho">Contact</h1>
+  <p class="pho">Want to talk about an idea, or work together?</p>
+  <h2 class="wid cwide">Have an idea? Don’t keep it to yourself.</h2>
+  <form class="cform" id="cform" action="https://formspree.io/f/xgayvgwp" method="POST">
+    <div class="row2">
+      <label>Name<input name="name" autocomplete="name" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+    </div>
+    <label>Message<textarea name="message" rows="5" required></textarea></label>
+    <button class="send" type="submit">Send</button>
+    <p class="sent" id="sent" role="status"></p>
+  </form>
+  <div class="socials">
+    <a class="soc" href="https://instagram.com/thethinkingcustomer" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></i><b>Instagram</b></a>
+    <a class="soc" href="https://www.threads.com/@thethinkingcustomer" target="_blank" rel="noopener" title="Threads" aria-label="Threads"><i aria-hidden="true">@</i><b>Threads</b></a>
+    <a class="soc" href="mailto:thethinkingcustomer@gmail.com" title="Email" aria-label="Email"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7.5l8 6 8-6"/></svg></i><b>Email</b></a>
+  </div>
+</div></section>
+
+<section class="view" id="v-projects"><div class="wrap">
+  <h1>Projects</h1><br>
+  <div class="grid" id="all"></div>
+</div></section>
+
+<section class="view" id="v-project"><div class="wrap narrow" id="proj"></div></section>
+</main>
+<footer>© thethinkingcustomer</footer>
+
+<script>
+/* ===== ABOUT PAGE GRAPHICS: put files in the images folder and type each path between the quotes.
+   Example: const ABOUT=["images/raccoon-character.png","images/about-2.png"]; Nothing shows until you add one. ===== */
+const ABOUT=[];
+
+/* ===== YOUR IDEAS: add one block per idea with a date (YYYY-MM-DD). Newest dates appear first in "Recently published".
+   Add top:true to the idea featured in the scroll story. ===== */
+const PROJECTS=[
+ {id:"idea-one",top:true,date:"2026-12-08",title:"Idea one: working title",pdf:"pdfs/idea-one.pdf",
+  summary:"One-sentence summary of the idea and the moment that started it.",
+  steps:[
+   ["Where it started","A real moment from your life that sparked the question."],
+   ["The idea","What the product or solution is, in plain words.","bulb"],
+   ["Would it work?","Market, demand, current alternatives and technology."],
+   ["Pros and cons","The honest trade-offs, from your marketing training."]],
+  body:[["The spark","Write the moment and the question it raised."],["The idea","Describe the product."],["Would it work?","Pros, cons, market data."]],
+  chart:[40,65,30,80,55]},
+ {id:"idea-two",date:"2026-12-07",title:"Idea two: working title",pdf:"pdfs/idea-two.pdf",summary:"Placeholder summary.",steps:[],body:[["The spark","..."]],chart:[20,50,35]},
+ {id:"idea-three",date:"2026-12-06",title:"Idea three: working title",pdf:"pdfs/idea-three.pdf",summary:"Placeholder summary.",steps:[],body:[["The spark","..."]],chart:[60,30,45]}
+];
+
+const BULB='<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>';
+const PEEK=`{{PEEK}}`;
+const $=s=>document.querySelector(s);
+const fmt=d=>d?new Date(d).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}):"";
+const card=p=>`<a class="card" href="#p/${p.id}"><div class="img">Idea image</div><h3>${p.title}</h3><p>${p.summary}</p><div class="d">${fmt(p.date)}</div></a>`;
+const byNew=[...PROJECTS].sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+const feat=PROJECTS.find(p=>p.top)||PROJECTS[0];
+$("#recent").innerHTML=byNew.filter(p=>p!==feat).slice(0,3).map(card).join("");
+$("#all").innerHTML=byNew.map(card).join("");
+$("#aboutPeek").innerHTML=PEEK;
+$("#aboutSlots").innerHTML=ABOUT.map(f=>f?`<div class="slot has"><img src="${f}" alt="" onerror="this.parentNode.className='slot';this.parentNode.textContent='Graphic not found: check the file name'"></div>`:'<div class="slot">Add graphic</div>').join("");
+
+/* Top idea scroll story */
+$("#shots").innerHTML=feat.steps.map(s=>`<div class="${s[2]||''}">${s[2]?BULB:''}<span>Idea image</span></div>`).join("");
+$("#txts").innerHTML=feat.steps.map(s=>`<article><h3>${s[0]}</h3><p>${s[1]}</p><a class="more" href="#p/${feat.id}">Read the full breakdown →</a></article>`).join("");
+const shots=[...document.querySelectorAll("#shots div")],txts=[...document.querySelectorAll("#txts article")];
+function onScroll(){
+  const r=$("#story").getBoundingClientRect(),total=r.height-innerHeight;
+  const p=Math.min(1,Math.max(0,-r.top/total));
+  $("#prog").style.width=(p*100)+"%";
+  const n=shots.length,i=Math.min(n-1,Math.floor(p*n));
+  shots.forEach((e,k)=>e.classList.toggle("on",k===i));
+  txts.forEach((e,k)=>e.classList.toggle("on",k===i));
+}
+addEventListener("scroll",()=>{onScroll();if(scrollY>20)$("#cue").classList.add("gone")},{passive:true});
+
+/* Project page */
+function showProject(id){
+  const p=PROJECTS.find(x=>x.id===id)||PROJECTS[0];
+  const max=Math.max(...p.chart);
+  $("#proj").innerHTML=`<p><a href="#projects" style="color:var(--accent)">Back to projects</a></p>
+  <h1>${p.title}</h1><p class="muted">${p.summary}</p>
+  <div class="visual">[Main image]</div>
+  <div class="spark"><div class="play">${BULB.replace('width="40" height="40"','width="26" height="26"')} The lightbulb moment</div><p>${p.body[0][1]}</p></div>
+  ${PEEK}${p.body.slice(1).map(b=>`<h2>${b[0]}</h2><p>${b[1]}</p>`).join("")}
+  <h2 style="clear:both">The numbers</h2>
+  <div class="chart" role="img" aria-label="Placeholder bar chart">${p.chart.map(v=>`<i style="height:${v/max*100}%"></i>`).join("")}</div>
+  <div class="two"><div><strong>Pros</strong><br>Add your pros.</div><div><strong>Cons</strong><br>Add your cons.</div></div>
+  <div class="dl"><h2>Get the full idea</h2><p>The complete write-up as a PDF.</p><a class="btn" href="${p.pdf}" download>Download PDF</a></div>`;
+}
+
+/* Router: on a laptop, Home, About and Contact are one long page; on a phone each is its own page */
+const wideQ=matchMedia("(min-width:900px)");
+function route(){
+  const h=location.hash.slice(1)||"home";
+  let v=h.split("/")[0];
+  if(v==="p"){showProject(h.split("/")[1]);v="project"}
+  if(!document.getElementById("v-"+v))v="home";
+  const long=wideQ.matches&&["home","about","contact"].includes(v);
+  document.querySelectorAll(".view").forEach(e=>{const id=e.id.slice(2);e.classList.toggle("on",long?["home","about","contact"].includes(id):id===v)});
+  document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===(v==="project"?"projects":v)));
+  if(long&&(v==="about"||v==="contact"))setTimeout(()=>document.getElementById("v-"+v).scrollIntoView({behavior:"smooth"}),30);
+  else scrollTo(0,0);
+  onScroll();
+}
+addEventListener("hashchange",route);
+wideQ.addEventListener("change",route);
+route();
+
+/* Contact form: send without leaving the page */
+$("#cform").addEventListener("submit",async e=>{
+  e.preventDefault();const f=e.target,s=$("#sent");
+  try{
+    const r=await fetch(f.action,{method:"POST",body:new FormData(f),headers:{Accept:"application/json"}});
+    if(r.ok){f.reset();s.textContent="Thank you! Your message is on its way.";}else{f.submit()}
+  }catch(_){f.submit()}
+});
+</script>
+</body>
+</html>
